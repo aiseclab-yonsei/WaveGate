@@ -1,0 +1,61 @@
+project:
+  name: "wavegate"
+  version: "0.1"
+
+dataset:
+  adapter_name: "public_uad"
+  dataset_profile: "public_proxy"
+  label_map_path: "configs/label_maps/public_proxy.yaml"
+  data_root: "data"
+  manifest_dir: "data/manifests"
+  processed_dir: "data/processed"
+  dummy_samples: 40
+  sampling_ratio: 1.0
+  split_seed: 42
+
+preprocessing:
+  face_size: 224
+  fft_size: 224
+  preprocess_version: "v1"
+  crop_version: "v1"
+  failed_csv: "data/manifests/failed_preprocessing.csv"
+
+model:
+  name: "wavedino_npr_hybrid"
+  backbone: "resnet18"
+  pretrained: true
+  input_mode: "rgb_fft"
+  fusion: "concat"
+  use_domain_head: false
+  use_attack_type_head: false
+  use_hierarchy_head: false
+  dropout: 0.3
+  embed_dim: 256
+
+training:
+  seed: 42
+  max_epochs: 30
+  batch_size: 32
+  num_workers: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  label_smoothing: 0.0
+  loss_weights:
+    live_attack: 1.0
+    domain: 0.5
+    attack_type: 0.3
+  gradient_clip: 1.0
+  warmup_epochs: 2
+
+evaluation:
+  threshold_source: "val_eer"
+  fixed_threshold: 0.5
+  group_keys: ["dataset_name", "label_domain", "attack_family", "attack_name"]
+
+output:
+  dir: "outputs"
+  checkpoint_dir: "outputs/checkpoints"
+  report_dir: "outputs/reports"
+  table_dir: "outputs/tables"
+  log_dir: "outputs/logs"
+  artifact_dir: "outputs/artifacts"

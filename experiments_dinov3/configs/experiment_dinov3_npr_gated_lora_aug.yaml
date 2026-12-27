@@ -1,0 +1,59 @@
+dataset:
+  adapter_name: "public_uad"
+  dataset_profile: "public_proxy"
+  label_map_path: "configs/label_maps/public_proxy.yaml"
+  manifest_path: "data/manifests/public_proxy_full.csv"
+  sampler:
+    type: "dataset_label_balanced"
+    group_key: ["dataset_name", "label_live_attack"]
+    replacement: true
+
+model:
+  name: "dinov3_npr_hybrid"
+  proj_dim: 512
+  fusion: "gated"
+  dropout: 0.5
+  require_wd_ckpt: true
+  wd_ckpt: "outputs/checkpoints/dinov3_wavelet_lora_aug/best_auc.pt"
+  npr_ckpt: "outputs/checkpoints/npr/best_auc.pt"
+  wd_cfg:
+    embed_dim:      384
+    freeze_dino:    true
+    dinov3_variant: "vits16"
+    dinov3_hub_repo: "facebookresearch/dinov3"
+    num_mvs_iters:  3
+    align_alpha:    10.0
+    wavelet_levels: 2
+    wavelet_type:   "db4"
+    dropout:        0.3
+    use_domain_head: true
+    lora:
+      r: 8
+      alpha: 16
+      dropout: 0.05
+      target_modules: ["q_proj", "v_proj"]
+  npr_cfg:
+    num_directions: 4
+    backbone:       "resnet50"
+    pretrained:     true
+    dropout:        0.3
+    use_domain_head: true
+  use_domain_head:      false
+  use_attack_type_head: false
+
+training:
+  seed: 42
+  max_epochs: 8
+  batch_size: 8
+  lr: 5.0e-5
+  weight_decay: 1.0e-3
+  early_stop_patience: 2
+  early_stop_metric: "val_macro_auc"
+  loss_weights:
+    live_attack: 1.0
+
+evaluation:
+  threshold_source: "val_eer"
+
+output:
+  checkpoint_dir: "outputs/checkpoints/dinov3_npr_gated_lora_aug"

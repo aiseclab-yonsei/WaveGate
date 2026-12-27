@@ -1,0 +1,27 @@
+dataset:
+  adapter_name: "public_uad"
+  dataset_profile: "public_proxy"
+  label_map_path: "configs/label_maps/public_proxy.yaml"
+  manifest_path: "data/manifests/public_proxy_full.csv"
+
+model:
+  name: "npr"
+  num_directions: 4
+  backbone: "resnet50"
+  pretrained: true
+  dropout: 0.3
+  use_domain_head: true
+
+training:
+  max_epochs: 30
+  batch_size: 32
+  lr: 1.0e-4
+  loss_weights:
+    live_attack: 1.0
+    domain: 0.5
+
+evaluation:
+  threshold_source: "val_eer"
+
+output:
+  checkpoint_dir: "outputs/checkpoints/npr"

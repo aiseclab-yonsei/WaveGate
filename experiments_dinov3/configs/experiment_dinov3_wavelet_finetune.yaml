@@ -1,0 +1,38 @@
+dataset:
+  adapter_name: "public_uad"
+  dataset_profile: "public_proxy"
+  label_map_path: "configs/label_maps/public_proxy.yaml"
+  manifest_path: "data/manifests/public_proxy_full.csv"
+
+model:
+  name: "dinov3_wavelet_hybrid"
+
+  freeze_dino: false
+  dinov3_variant: "vits16"
+  dinov3_hub_repo: "facebookresearch/dinov3"
+  embed_dim: 384
+  dropout: 0.3
+  num_mvs_iters: 3
+  align_alpha: 10.0
+  wavelet_levels: 2
+  wavelet_type: "db4"
+  use_domain_head: true
+
+training:
+  seed: 42
+  max_epochs: 30
+  batch_size: 32
+  lr: 5.0e-5
+  weight_decay: 1.0e-4
+  early_stop_patience: 5
+  early_stop_metric: "val_macro_auc"
+  loss_weights:
+    live_attack: 1.0
+    domain: 0.5
+    aux_align: 0.5
+
+evaluation:
+  threshold_source: "val_eer"
+
+output:
+  checkpoint_dir: "outputs/checkpoints/dinov3_wavelet_finetune"

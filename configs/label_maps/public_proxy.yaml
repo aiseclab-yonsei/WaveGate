@@ -1,0 +1,51 @@
+dataset_profile: "public_proxy"
+note: >
+  This label map covers Replay-Attack, OULU-NPU, FaceForensics++, Celeb-DF
+  as public proxy datasets. Results are NOT comparable to UniAttackData+ official benchmarks.
+
+live_attack:
+  live: 0
+  attack: 1
+
+domain:
+  live: 0
+  physical: 1
+  digital: 2
+  unknown: -100
+
+attack_family:
+  print: "print"
+  replay: "replay"
+  mask: "mask"
+  deepfake: "deepfake"
+  face_swap: "face_swap"
+  face_reenactment: "face_reenactment"
+  pixel_adv: "pixel_adv"
+  semantic_adv: "semantic_adv"
+  generation: "generation"
+  manipulation: "manipulation"
+  unknown: "unknown"
+
+datasets:
+  replay_attack:
+    domain: "physical"
+    attack_families: ["print", "replay"]
+  oulu_npu:
+    domain: "physical"
+    attack_families: ["print", "replay"]
+  msu_mfsd:
+    domain: "physical"
+    attack_families: ["print", "replay"]
+  faceforensics_plus_plus:
+    domain: "digital"
+    attack_families: ["deepfake", "face_swap", "face_reenactment"]
+  celeb_df:
+    domain: "digital"
+    attack_families: ["deepfake"]
+  casia_surf:
+    domain: "physical"
+    attack_families: ["print", "mask"]
+  uniattack_plus:
+
+    domain: "mixed"
+    attack_families: ["print", "mask", "pixel_adv", "semantic_adv", "generation", "manipulation"]

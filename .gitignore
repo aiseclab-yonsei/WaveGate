@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+/data/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+predictions_*.csv
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
